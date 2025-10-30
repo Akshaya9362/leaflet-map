@@ -1,0 +1,55 @@
+---
+title: "My Interactive Leaflet Map"
+date: "`r Sys.Date()`"
+output: html_document
+
+---
+
+## Welcome!
+
+This webpage features an **interactive map created with Leaflet in R**.  
+You can zoom, pan, and click on markers to explore interesting places!
+
+---
+
+## 🌍 My Leaflet Map
+
+```{r setup, include=FALSE}
+# Load required libraries
+knitr::opts_chunk$set(echo = TRUE)
+library(leaflet)
+```
+
+---
+
+# Create a leaflet map
+```{r}
+leaflet() %>%
+addTiles() %>%  # Add default OpenStreetMap tiles
+setView(lng = 77.5946, lat = 12.9716, zoom = 6) %>%  # Centered on Bengaluru, India
+addMarkers(
+lng = 77.5946, lat = 12.9716,
+popup = "Welcome to Bengaluru 🌆 - The Garden City of India!"
+) %>%
+addMarkers(
+lng = 72.8777, lat = 19.0760,
+popup = "Mumbai 🌊 - The City of Dreams!"
+) %>%
+addMarkers(
+lng = 88.3639, lat = 22.5726,
+popup = "Kolkata 🏛️ - The City of Joy!"
+) %>%
+addMarkers(
+lng = 77.2090, lat = 28.6139,
+popup = "New Delhi 🏙️ - The Capital of India!"
+)
+```
+
+---
+
+## About This Project
+
+This map was created using the Leaflet package in R, which lets us build beautiful interactive maps easily.
+Try clicking on the markers to learn about different cities!
+
+---
